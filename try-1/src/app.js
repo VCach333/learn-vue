@@ -1,12 +1,16 @@
-const { createApp, ref } = Vue
+const { createApp } = Vue
 
 createApp({
-    setup() {
-
-        const name = ref('Vladmir')
+    data() {
 
         return {
-            name
+            input_name: ''
+        }
+    },
+    methods: {
+        submitForm(e) {
+            e.preventDefault()
+            alert('Ola, ' + this.input_name)
         }
     }
 }).mount('#app')
